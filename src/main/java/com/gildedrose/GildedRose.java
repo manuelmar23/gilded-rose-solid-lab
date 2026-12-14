@@ -24,6 +24,10 @@ class GildedRose {
     }
 
     private void endOfDay(Item item) {
+        if (item.name.equals(AGED_BRIE)) {
+            new AgedBrie(item).endOfDay();
+            return;
+        }
         if (isLegendary(item)) {
             return;
         }
@@ -32,9 +36,7 @@ class GildedRose {
     }
 
     private void updateItemQuality(Item item) {
-        if (item.name.equals(AGED_BRIE)) {
-            increaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
-        } else if (item.name.equals(BACKSTAGE_PASS)) {
+        if (item.name.equals(BACKSTAGE_PASS)) {
             updateBackstagePass(item);
         } else if (item.name.startsWith(CONJURED)) {
             decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
