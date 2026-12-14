@@ -1,6 +1,6 @@
 # Gilded Rose · Versión de estudio
 
-Ejemplo generado con Codex a partir del [Lab 04 de Universidad San Jorge](https://github.com/usj-software-engineering/gilded-rose-solid-lab/tree/c85b0e9). El código original de la kata es de Emily Bache. Se conserva la licencia MIT en LICENSE.
+Material de estudio basado en el [Lab 04 de Universidad San Jorge](https://github.com/usj-software-engineering/gilded-rose-solid-lab/tree/c85b0e9). El código original de la kata es de Emily Bache. Se conserva la licencia MIT en LICENSE.
 
 ## Ejecutar en este Mac
 
