@@ -27,7 +27,11 @@ class GildedRose {
         if (isLegendary(item)) {
             return;
         }
+        int previousQuality = item.quality;
         updateItemQuality(item);
+        if (previousQuality > 0 && item.quality == 0) {
+            new EmailSender().send("allison@gildedrose.inn", "Shelf alert", item.name);
+        }
         item.sellIn = item.sellIn - 1;
     }
 
@@ -36,6 +40,8 @@ class GildedRose {
             increaseQuality(item, hasPassedSellByDate(item) ? 2 : 1);
         } else if (item.name.equals(BACKSTAGE_PASS)) {
             updateBackstagePass(item);
+        } else if (item.name.equals("Fresh Fish")) {
+            decreaseQuality(item, hasPassedSellByDate(item) ? item.quality : 3);
         } else if (item.name.startsWith(CONJURED)) {
             decreaseQuality(item, hasPassedSellByDate(item) ? 4 : 2);
         } else {
