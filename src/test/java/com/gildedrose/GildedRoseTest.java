@@ -240,7 +240,7 @@ class GildedRoseTest {
             Item brie = new Item(AGED_BRIE, 2, 0);
             Item sulfuras = new Item(SULFURAS, 0, 80);
             Item pass = new Item(BACKSTAGE_PASS, 5, 49);
-            GildedRose inn = new GildedRose(new Item[] {vest, brie, sulfuras, pass});
+            GildedRose inn = new GildedRose(new Item[] {vest, brie, sulfuras, pass}, new RecordingSender());
 
             inn.updateQuality();
 
@@ -252,7 +252,7 @@ class GildedRoseTest {
 
         @Test
         void anEmptyInventoryIsNotAProblem() {
-            GildedRose inn = new GildedRose(new Item[0]);
+            GildedRose inn = new GildedRose(new Item[0], new RecordingSender());
 
             inn.updateQuality();
 
@@ -262,7 +262,7 @@ class GildedRoseTest {
 
     static Item afterOneDay(String name, int sellIn, int quality) {
         Item item = new Item(name, sellIn, quality);
-        new GildedRose(new Item[] {item}).updateQuality();
+        new GildedRose(new Item[] {item}, new RecordingSender()).updateQuality();
         return item;
     }
 
